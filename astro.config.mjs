@@ -1,11 +1,13 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
-
 import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://waktusolat.app',
   prefetch: true,
+  integrations: [sitemap()],
   // Using fontsource https://docs.astro.build/en/guides/fonts/#using-fontsource
   fonts: [
     {
@@ -16,6 +18,7 @@ export default defineConfig({
       styles: ['normal'],
     },
   ],
+
   vite: {
     plugins: [tailwindcss()]
   }
